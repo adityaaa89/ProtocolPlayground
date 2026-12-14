@@ -1,0 +1,198 @@
+@import "tailwindcss";
+@import "@xyflow/react/dist/style.css";
+
+@layer base {
+  :root {
+    --pp-bg: #06070d;
+    --pp-surface: #0b0e17;
+    --pp-surface-elevated: #111625;
+    --pp-border: #252c45;
+    --pp-mint: #34f59a;
+    --pp-pink: #ff4fa3;
+    --pp-cyan: #38bdf8;
+    --pp-yellow: #fde047;
+    --pp-red: #fb7185;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    background-color: var(--pp-bg);
+    color: #e2e8f0;
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+}
+
+.font-pixel {
+  font-family: 'Silkscreen', 'JetBrains Mono', monospace;
+  letter-spacing: 0.04em;
+}
+
+/* Subtle dark pixel-grid workspace backdrop without distracting clutter */
+.bg-pixel-space {
+  background-color: #06070d;
+  background-image:
+    linear-gradient(to right, rgba(52, 245, 154, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(52, 245, 154, 0.03) 1px, transparent 1px),
+    radial-gradient(rgba(255, 79, 163, 0.14) 1px, transparent 1px);
+  background-size: 24px 24px, 24px 24px, 96px 96px;
+  background-position: 0 0, 0 0, 48px 48px;
+}
+
+.pixel-shadow-dark {
+  box-shadow: 3px 3px 0px #000000;
+}
+
+.pixel-divider {
+  height: 1px;
+  background-image: repeating-linear-gradient(
+    to right,
+    rgba(148, 163, 184, 0.35) 0 4px,
+    transparent 4px 8px
+  );
+}
+
+.pixel-divider-pink {
+  height: 1px;
+  background-image: repeating-linear-gradient(
+    to right,
+    rgba(255, 79, 163, 0.4) 0 4px,
+    transparent 4px 8px
+  );
+}
+
+/* One-shot event-driven feedback animations (zero JS timer re-renders) */
+@keyframes pp-delivery-flash {
+  0% {
+    opacity: 0.95;
+    box-shadow: 0 0 14px rgba(52, 245, 154, 0.75);
+  }
+  100% {
+    opacity: 0;
+    box-shadow: 0 0 0 rgba(52, 245, 154, 0);
+  }
+}
+
+@keyframes pp-drop-flash {
+  0% {
+    opacity: 1;
+    transform: translate(-50%, -50%) translateY(0px);
+  }
+  70% {
+    opacity: 0.95;
+    transform: translate(-50%, -50%) translateY(-8px);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) translateY(-14px);
+  }
+}
+
+.animate-delivery-flash {
+  animation: pp-delivery-flash 500ms ease-out forwards;
+}
+
+.animate-drop-flash {
+  animation: pp-drop-flash 1000ms ease-out forwards;
+}
+
+/* Landing page restrained pixel-network animations */
+@keyframes pp-float-slow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes pp-dash-flow {
+  from {
+    stroke-dashoffset: 24;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.animate-float-slow {
+  animation: pp-float-slow 5.5s ease-in-out infinite;
+}
+
+.animate-float-delayed {
+  animation: pp-float-slow 6.5s ease-in-out 1.4s infinite;
+}
+
+.animate-dash-flow {
+  animation: pp-dash-flow 1.8s linear infinite;
+}
+
+/* Custom dark scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #070811;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #272e49;
+  border: 1px solid #353f63;
+}
+
+/* Visible pixel-style focus rings for keyboard navigation */
+:where(button, a, input, select, textarea, [role="tab"], [tabindex]):focus-visible {
+  outline: 2px solid #34f59a;
+  outline-offset: 2px;
+}
+
+/* Honor reduced-motion OS accessibility setting */
+@media (prefers-reduced-motion: reduce) {
+  .animate-float-slow,
+  .animate-float-delayed,
+  .animate-dash-flow,
+  .animate-delivery-flash,
+  .animate-drop-flash,
+  .animate-pulse,
+  .animate-ping {
+    animation: none !important;
+  }
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(52, 245, 154, 0.55);
+}
+
+/* React Flow retro overrides */
+.react-flow__controls {
+  background: #0b0e17 !important;
+  border: 2px solid #252c45 !important;
+  box-shadow: 3px 3px 0 #000 !important;
+  border-radius: 0 !important;
+}
+
+.react-flow__controls-button {
+  background: #0b0e17 !important;
+  border-bottom: 1px solid #252c45 !important;
+  color: #94a3b8 !important;
+  fill: #94a3b8 !important;
+}
+
+.react-flow__controls-button:hover {
+  background: #151b2e !important;
+  color: #34f59a !important;
+  fill: #34f59a !important;
+}
+
+.react-flow__attribution {
+  display: none !important;
+}

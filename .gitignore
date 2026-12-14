@@ -1,0 +1,60 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.*
+
+# Build & TypeScript outputs
+dist/
+dist-ssr/
+build/
+*.tsbuildinfo
+tsconfig.tsbuildinfo
+
+# Environment variables & local secrets
+.env
+.env.local
+.env.*.local
+!.env.example
+
+# Vite & local caches
+.vite/
+.cache/
+*.local
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Testing & coverage outputs
+coverage/
+.nyc_output/
+test-results/
+playwright-report/
+blob-report/
+playwright/.cache/
+
+# Editor / IDE directories & files
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# OS & temporary artifacts
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.tmp
+*.bak
+*.temp
+
+# Local design docs & reference assets
+Protocol_Playground_End_to_End_Plan.docx
+design-reference/
