@@ -5,6 +5,7 @@ import type { SimulationSnapshot } from '../types/simulation';
 export type ShareableAppView =
   | 'landing'
   | 'modes'
+  | 'demos'
   | 'experiments'
   | 'experiment_intro'
   | 'workspace';
@@ -137,6 +138,9 @@ export function parseHashRouteString(rawHash: string): ParsedHashRoute {
 
   if (pathPart === '#/modes') {
     return { view: 'modes', experimentId: null, scenario: null, hasScenarioQuery: false };
+  }
+  if (pathPart === '#/demos') {
+    return { view: 'demos', experimentId: null, scenario: null, hasScenarioQuery: false };
   }
   if (pathPart === '#/experiments') {
     return {

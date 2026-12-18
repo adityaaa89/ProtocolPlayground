@@ -1,6 +1,7 @@
 import { lazy, Suspense, useEffect } from 'react';
 import { ExperimentIntroPage } from './pages/ExperimentIntroPage';
 import { LandingPage } from './pages/LandingPage';
+import { LiveDemoSelectionPage } from './pages/LiveDemoSelectionPage';
 import { ModeSelectionPage } from './pages/ModeSelectionPage';
 import { StructuredExperimentsPage } from './pages/StructuredExperimentsPage';
 import { useSimulationStore } from './store/useSimulationStore';
@@ -27,6 +28,10 @@ export function App() {
 
   if (activeView === 'modes') {
     return <ModeSelectionPage />;
+  }
+
+  if (activeView === 'demos') {
+    return <LiveDemoSelectionPage />;
   }
 
   if (activeView === 'experiments') {

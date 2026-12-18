@@ -15,6 +15,7 @@ describe('Shareable Scenario URLs', () => {
       hasScenarioQuery: false,
     });
     expect(parseHashRouteString('#/modes').view).toBe('modes');
+    expect(parseHashRouteString('#/demos').view).toBe('demos');
     expect(parseHashRouteString('#/experiments').view).toBe('experiments');
     expect(parseHashRouteString('#/experiment/leader-election')).toEqual({
       view: 'experiment_intro',

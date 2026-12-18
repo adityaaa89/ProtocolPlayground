@@ -35,6 +35,7 @@ export type AlgorithmId = 'bully' | 'ring' | 'raft';
 export type AppView =
   | 'landing'
   | 'modes'
+  | 'demos'
   | 'experiments'
   | 'experiment_intro'
   | 'workspace';
@@ -88,6 +89,7 @@ interface SimulationStore {
 
   navigateToLanding: () => void;
   navigateToModes: () => void;
+  navigateToDemos: () => void;
   navigateToExperiments: () => void;
   openExperimentIntro: (experimentId: string) => void;
   launchExperiment: (experimentId: string) => void;
@@ -220,6 +222,8 @@ function writeHashRoute(view: AppView, experimentId?: string | null): void {
       ? '#/'
       : view === 'modes'
       ? '#/modes'
+      : view === 'demos'
+      ? '#/demos'
       : view === 'experiments'
       ? '#/experiments'
       : view === 'experiment_intro' && experimentId
@@ -520,6 +524,14 @@ export const useSimulationStore = create<SimulationStore>((set, get) => {
       }
       writeHashRoute('modes');
       sync({ activeView: 'modes' });
+    },
+
+    navigateToDemos: () => {
+      if (engine.getSnapshot().runStatus === 'running') {
+        engine.pause();
+      }
+      writeHashRoute('demos');
+      sync({ activeView: 'demos' });
     },
 
     navigateToExperiments: () => {
