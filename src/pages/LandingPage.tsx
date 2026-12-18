@@ -1,4 +1,4 @@
-import { ArrowRight, Compass, Crown, MessageSquare, Play, ShieldAlert } from 'lucide-react';
+import { ArrowRight, Crown, MessageSquare, Play, ShieldAlert } from 'lucide-react';
 import { PixelBorder, PixelButton, PixelCursorField, PixelStar } from '../components/ui';
 import { useSimulationStore } from '../store/useSimulationStore';
 
@@ -167,7 +167,6 @@ const CONCEPT_CARDS = [
 
 export function LandingPage() {
   const navigateToModes = useSimulationStore((s) => s.navigateToModes);
-  const navigateToExperiments = useSimulationStore((s) => s.navigateToExperiments);
   const navigateToDemos = useSimulationStore((s) => s.navigateToDemos);
 
   return (
@@ -268,47 +267,31 @@ export function LandingPage() {
             </div>
 
             {/* Hero Actions */}
-            <div className="pt-1 flex flex-col items-center lg:items-start">
-              <div className="inline-flex flex-col items-center gap-3">
-                {/* Primary Row: Existing Main Entry Buttons */}
-                <div className="flex flex-wrap items-center justify-center gap-3">
-                  <PixelButton
-                    variant="mint"
-                    size="md"
-                    className="px-5 py-2.5 text-sm font-pixel"
-                    onClick={navigateToModes}
-                  >
-                    <span>ENTER PLAYGROUND</span>
-                    <ArrowRight className="w-4 h-4" />
-                  </PixelButton>
+            <div className="pt-1 flex flex-col items-center lg:items-start gap-2.5">
+              <div className="flex flex-wrap items-center justify-center lg:justify-start gap-3">
+                <PixelButton
+                  variant="mint"
+                  size="md"
+                  className="px-5 py-2.5 text-sm font-pixel"
+                  onClick={navigateToModes}
+                >
+                  <span>ENTER PLAYGROUND</span>
+                  <ArrowRight className="w-4 h-4" />
+                </PixelButton>
 
-                  <PixelButton
-                    variant="pink"
-                    size="md"
-                    className="px-4 py-2.5 text-xs sm:text-sm"
-                    onClick={navigateToExperiments}
-                  >
-                    <Compass className="w-4 h-4" />
-                    <span>Explore Experiments</span>
-                  </PixelButton>
-                </div>
-
-                {/* Centered Below Main Buttons: Single Live Demo Entry */}
-                <div className="flex flex-col items-center gap-1.5">
-                  <PixelButton
-                    variant="yellow"
-                    size="md"
-                    className="px-6 py-2.5 text-xs sm:text-sm font-pixel"
-                    onClick={navigateToDemos}
-                  >
-                    <Play className="w-3.5 h-3.5 fill-current" />
-                    <span>Launch Live Demo</span>
-                  </PixelButton>
-                  <p className="text-[11px] text-slate-400">
-                    Choose between Bully Leader Election and Raft Consensus — zero setup required.
-                  </p>
-                </div>
+                <PixelButton
+                  variant="yellow"
+                  size="md"
+                  className="px-5 py-2.5 text-xs sm:text-sm font-pixel"
+                  onClick={navigateToDemos}
+                >
+                  <Play className="w-3.5 h-3.5 fill-current" />
+                  <span>Launch Live Demo</span>
+                </PixelButton>
               </div>
+              <p className="text-[11px] text-slate-400">
+                Choose Free Playground or Structured Experiments inside, or watch Bully &amp; Raft live in 1 click.
+              </p>
             </div>
           </div>
 
