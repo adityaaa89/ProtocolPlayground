@@ -89,9 +89,7 @@ export function LeftDevicePalette() {
   const healPartition = useSimulationStore((s) => s.healPartition);
   const triggerElection = useSimulationStore((s) => s.triggerElection);
 
-  const [clusterToolsOpen, setClusterToolsOpen] = useState(
-    playgroundMode === 'structured'
-  );
+  const [clusterToolsOpen, setClusterToolsOpen] = useState(true);
 
   const hasDisabledLinks = snapshot.links.some((l) => !l.enabled);
   const highlights = getGuidedUiHighlights({

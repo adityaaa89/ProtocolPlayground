@@ -295,26 +295,31 @@ export function LandingPage() {
                 </div>
 
                 {/* Centered Below Main Buttons: 1-Click Live Demos */}
-                <div className="flex flex-wrap items-center justify-center gap-2.5">
-                  <PixelButton
-                    variant="cyan"
-                    size="md"
-                    className="px-4 py-2 text-xs sm:text-sm font-pixel"
-                    onClick={launchLiveDemo}
-                  >
-                    <Play className="w-3.5 h-3.5 fill-current" />
-                    <span>Launch Live Demo</span>
-                  </PixelButton>
+                <div className="flex flex-col items-center gap-1.5">
+                  <div className="flex flex-wrap items-center justify-center gap-2.5">
+                    <PixelButton
+                      variant="cyan"
+                      size="md"
+                      className="px-4 py-2 text-xs sm:text-sm font-pixel"
+                      onClick={launchLiveDemo}
+                    >
+                      <Play className="w-3.5 h-3.5 fill-current" />
+                      <span>Live Demo: Bully Failover</span>
+                    </PixelButton>
 
-                  <PixelButton
-                    variant="yellow"
-                    size="md"
-                    className="px-4 py-2 text-xs sm:text-sm font-pixel"
-                    onClick={launchRaftDemo}
-                  >
-                    <Crown className="w-3.5 h-3.5" />
-                    <span>Raft in Action</span>
-                  </PixelButton>
+                    <PixelButton
+                      variant="yellow"
+                      size="md"
+                      className="px-4 py-2 text-xs sm:text-sm font-pixel"
+                      onClick={launchRaftDemo}
+                    >
+                      <Crown className="w-3.5 h-3.5" />
+                      <span>Live Demo: Raft Consensus</span>
+                    </PixelButton>
+                  </div>
+                  <p className="text-[11px] text-slate-400">
+                    No setup required — watch election, log replication, and automatic failover in 1 click.
+                  </p>
                 </div>
               </div>
             </div>

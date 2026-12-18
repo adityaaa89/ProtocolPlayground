@@ -56,6 +56,7 @@ export function InspectorPanel() {
     .sort((a, b) => b.priority - a.priority)[0]?.id;
 
   const clearSelection = useSimulationStore((s) => s.clearSelection);
+  const selectNode = useSimulationStore((s) => s.selectNode);
   const updateNodeConfig = useSimulationStore((s) => s.updateNodeConfig);
   const crashNode = useSimulationStore((s) => s.crashNode);
   const restartNode = useSimulationStore((s) => s.restartNode);
@@ -285,7 +286,9 @@ export function InspectorPanel() {
                 />
               </label>
               <label className="block">
-                <span className="block text-[10px] text-slate-400 mb-1">PRIORITY</span>
+                <span className="block text-[10px] text-slate-400 mb-1">
+                  {selectedNode.raft ? 'NODE RANK' : 'PRIORITY (higher wins)'}
+                </span>
                 <div className="flex items-center gap-1">
                   <input
                     type="number"
@@ -374,28 +377,54 @@ export function InspectorPanel() {
               </div>
 
               {selectedNode.status === 'online' && (
-                <div className="flex items-center gap-1.5 pt-1">
-                  <input
-                    type="text"
-                    aria-label="Raft command"
-                    value={raftCommand}
-                    onChange={(e) => setRaftCommand(e.target.value)}
-                    placeholder="Command (e.g. SET x=1)"
-                    className="flex-1 min-w-0 px-2 py-1 bg-[#0a0e1a] border border-[#252c45] text-slate-100 text-[11px]"
-                  />
-                  <PixelButton
-                    variant="yellow"
-                    size="xs"
-                    disabled={!raftCommand.trim() || selectedNode.role !== 'leader'}
-                    onClick={() => submitRaftCommand(raftCommand, selectedNode.id)}
-                    title={
-                      selectedNode.role === 'leader'
-                        ? 'Append & replicate log entry across Raft quorum'
-                        : 'Select the active Raft LEADER to submit a write'
-                    }
-                  >
-                    <span>Replicate</span>
-                  </PixelButton>
+                <div className="space-y-1.5 pt-1">
+                  <div className="flex items-center gap-1.5">
+                    <input
+                      type="text"
+                      aria-label="Raft command"
+                      value={raftCommand}
+                      onChange={(e) => setRaftCommand(e.target.value)}
+                      placeholder="Command (e.g. SET x=1)"
+                      className="flex-1 min-w-0 px-2 py-1 bg-[#0a0e1a] border border-[#252c45] text-slate-100 text-[11px]"
+                    />
+                    <PixelButton
+                      variant="yellow"
+                      size="xs"
+                      disabled={!raftCommand.trim() || selectedNode.role !== 'leader'}
+                      onClick={() => submitRaftCommand(raftCommand, selectedNode.id)}
+                      title={
+                        selectedNode.role === 'leader'
+                          ? 'Append & replicate log entry across Raft quorum'
+                          : 'Select the active Raft LEADER to submit a write'
+                      }
+                    >
+                      <span>Replicate</span>
+                    </PixelButton>
+                  </div>
+
+                  {selectedNode.role !== 'leader' && (() => {
+                    const activeLeader = snapshot.nodes.find(
+                      (n) => n.status === 'online' && n.role === 'leader'
+                    );
+                    return (
+                      <div className="flex items-center justify-between gap-2 px-2 py-1 bg-[#0b1020] border border-[#252c45] text-[10px] text-slate-400">
+                        {activeLeader ? (
+                          <>
+                            <span>Only the LEADER accepts writes.</span>
+                            <button
+                              type="button"
+                              onClick={() => selectNode(activeLeader.id)}
+                              className="text-[#34f59a] hover:underline font-bold shrink-0 cursor-pointer"
+                            >
+                              Select {activeLeader.label}
+                            </button>
+                          </>
+                        ) : (
+                          <span>No leader yet — press Start or click Start Election below.</span>
+                        )}
+                      </div>
+                    );
+                  })()}
                 </div>
               )}
 

@@ -80,6 +80,7 @@ export function TopHudBar() {
   const clearScenarioUrlWarnings = useSimulationStore((s) => s.clearScenarioUrlWarnings);
   const loadedFaultTrace = useSimulationStore((s) => s.loadedFaultTrace);
   const replayFaultTrace = useSimulationStore((s) => s.replayFaultTrace);
+  const launchRaftDemo = useSimulationStore((s) => s.launchRaftDemo);
 
   const [guideOpen, setGuideOpen] = useState(false);
   const [traceModalOpen, setTraceModalOpen] = useState(false);
@@ -232,6 +233,11 @@ export function TopHudBar() {
                     type="button"
                     aria-pressed={algorithm === proto}
                     onClick={() => setAlgorithm(proto)}
+                    title={
+                      proto === 'bully'
+                        ? 'Bully election: highest-priority server becomes leader'
+                        : 'Raft consensus: quorum voting, heartbeats, and replicated logs'
+                    }
                     className={`px-2 py-1 text-[10px] font-bold uppercase cursor-pointer transition-colors ${
                       algorithm === proto
                         ? 'bg-[#ff4fa3] text-[#05050a]'
@@ -335,83 +341,87 @@ export function TopHudBar() {
             <span>Reset</span>
           </PixelButton>
 
-          <div
-            role="group"
-            aria-label="Simulation speed"
-            className="flex items-center border-2 border-[#252c45] bg-[#06070d]"
-          >
-            {SPEEDS.map((sp) => (
-              <button
-                key={sp}
-                type="button"
-                aria-pressed={speed === sp}
-                onClick={() => setSpeed(sp)}
-                className={`px-2 py-1 text-[11px] font-bold cursor-pointer transition-colors ${
-                  speed === sp
-                    ? 'bg-[#34f59a] text-[#05050a]'
-                    : 'text-slate-400 hover:text-slate-100'
-                }`}
-              >
-                {sp}x
-              </button>
-            ))}
+          <div className="flex items-center gap-1.5 pl-1.5 border-l border-[#252c45]">
+            <div
+              role="group"
+              aria-label="Simulation speed"
+              className="flex items-center border-2 border-[#252c45] bg-[#06070d]"
+            >
+              {SPEEDS.map((sp) => (
+                <button
+                  key={sp}
+                  type="button"
+                  aria-pressed={speed === sp}
+                  onClick={() => setSpeed(sp)}
+                  className={`px-2 py-1 text-[11px] font-bold cursor-pointer transition-colors ${
+                    speed === sp
+                      ? 'bg-[#34f59a] text-[#05050a]'
+                      : 'text-slate-400 hover:text-slate-100'
+                  }`}
+                >
+                  {sp}x
+                </button>
+              ))}
+            </div>
+
+            <PixelButton
+              variant={visualPace < 1 ? 'cyan' : 'neutral'}
+              size="xs"
+              active={visualPace < 1}
+              onClick={() => setVisualPace(visualPace < 1 ? 1 : 0.25)}
+              title="Slow down or restore visual packet speed (1x real-time vs 0.25x slow-motion)"
+            >
+              <span>{visualPace < 1 ? 'Packets: 0.25x' : 'Packets: 1x'}</span>
+            </PixelButton>
           </div>
 
-          <PixelButton
-            variant={visualPace < 1 ? 'cyan' : 'neutral'}
-            size="xs"
-            active={visualPace < 1}
-            onClick={() => setVisualPace(visualPace < 1 ? 1 : 0.25)}
-            title="Slow down or restore visual packet speed (1x real-time vs 0.25x slow-motion)"
-          >
-            <span>{visualPace < 1 ? 'Packets: 0.25x' : 'Packets: 1x'}</span>
-          </PixelButton>
-
-          <PixelButton
-            variant={justCopiedLink ? 'mint' : 'neutral'}
-            size="xs"
-            onClick={handleCopyScenarioLink}
-            title="Copy a shareable URL representing the current scenario parameters"
-          >
-            {justCopiedLink ? (
-              <Check className="w-3 h-3 text-[#34f59a]" />
-            ) : (
-              <Share2 className="w-3 h-3 text-[#38bdf8]" />
-            )}
-            <span>{justCopiedLink ? 'Copied!' : 'Copy Scenario Link'}</span>
-          </PixelButton>
-
-          <PixelButton
-            variant={loadedFaultTrace ? 'cyan' : 'neutral'}
-            size="xs"
-            onClick={() => setTraceModalOpen(true)}
-            title="Export or replay deterministic JSON fault traces"
-          >
-            <FileJson className="w-3 h-3 text-[#38bdf8]" />
-            <span>Trace</span>
-          </PixelButton>
-
-          {loadedFaultTrace && (
+          <div className="flex items-center gap-1.5 pl-1.5 border-l border-[#252c45]">
             <PixelButton
-              variant="pink"
+              variant={justCopiedLink ? 'mint' : 'neutral'}
               size="xs"
-              onClick={() => replayFaultTrace(true)}
-              title="Reset to T=0ms and deterministically replay loaded fault trace"
+              onClick={handleCopyScenarioLink}
+              title="Copy a shareable URL representing the current scenario parameters"
             >
-              <RotateCcw className="w-3 h-3" />
-              <span>Reset &amp; Replay</span>
+              {justCopiedLink ? (
+                <Check className="w-3 h-3 text-[#34f59a]" />
+              ) : (
+                <Share2 className="w-3 h-3 text-[#38bdf8]" />
+              )}
+              <span>{justCopiedLink ? 'Copied!' : 'Share'}</span>
             </PixelButton>
-          )}
 
-          <PixelButton
-            variant="neutral"
-            size="sm"
-            onClick={() => setGuideOpen(true)}
-            aria-label="Open simulator guide"
-            title="Quick Guide"
-          >
-            <HelpCircle className="w-3.5 h-3.5 text-[#38bdf8]" />
-          </PixelButton>
+            <PixelButton
+              variant={loadedFaultTrace ? 'cyan' : 'neutral'}
+              size="xs"
+              onClick={() => setTraceModalOpen(true)}
+              title="Export or replay deterministic JSON fault traces"
+            >
+              <FileJson className="w-3 h-3 text-[#38bdf8]" />
+              <span>Trace</span>
+            </PixelButton>
+
+            {loadedFaultTrace && (
+              <PixelButton
+                variant="pink"
+                size="xs"
+                onClick={() => replayFaultTrace(true)}
+                title="Reset to T=0ms and deterministically replay loaded fault trace"
+              >
+                <RotateCcw className="w-3 h-3" />
+                <span>Replay</span>
+              </PixelButton>
+            )}
+
+            <PixelButton
+              variant="neutral"
+              size="sm"
+              onClick={() => setGuideOpen(true)}
+              aria-label="Open simulator guide"
+              title="Quick Guide"
+            >
+              <HelpCircle className="w-3.5 h-3.5 text-[#38bdf8]" />
+            </PixelButton>
+          </div>
         </div>
       </header>
 
@@ -509,28 +519,43 @@ export function TopHudBar() {
                 </p>
               </div>
               <div>
-                <p className="font-bold text-slate-100">3. Partitions &amp; Leader Election</p>
+                <p className="font-bold text-slate-100">3. Switch Protocol, Partition &amp; Replicate</p>
                 <p className="text-slate-400">
-                  Use <span className="text-[#ff7ec0]">Network Partition</span> to split
-                  your cluster across links, or trigger Bully election to elect a green
-                  leader server.
+                  Switch between <span className="text-[#ff7ec0]">BULLY</span> (highest
+                  priority wins) and <span className="text-[#fde047]">RAFT</span> (majority
+                  quorum &amp; log replication). Press <span className="text-[#34f59a]">Start</span>{' '}
+                  to run, select the green Leader to replicate Raft writes, or click{' '}
+                  <span className="text-[#ff7ec0]">Network Partition</span> to test split recovery.
                 </p>
               </div>
             </div>
 
-            <div className="flex items-center justify-between gap-2 pt-2 border-t border-[#252c45]">
+            <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[#252c45]">
               {playgroundMode === 'free' ? (
-                <PixelButton
-                  variant="cyan"
-                  size="sm"
-                  onClick={() => {
-                    setGuideOpen(false);
-                    navigateToExperiments();
-                  }}
-                >
-                  <Compass className="w-3.5 h-3.5" />
-                  <span>Explore Experiments</span>
-                </PixelButton>
+                <div className="flex flex-wrap items-center gap-2">
+                  <PixelButton
+                    variant="yellow"
+                    size="sm"
+                    onClick={() => {
+                      setGuideOpen(false);
+                      launchRaftDemo();
+                    }}
+                  >
+                    <Play className="w-3.5 h-3.5" />
+                    <span>Raft in Action</span>
+                  </PixelButton>
+                  <PixelButton
+                    variant="cyan"
+                    size="sm"
+                    onClick={() => {
+                      setGuideOpen(false);
+                      navigateToExperiments();
+                    }}
+                  >
+                    <Compass className="w-3.5 h-3.5" />
+                    <span>Experiments</span>
+                  </PixelButton>
+                </div>
               ) : (
                 <span className="text-[10px] text-slate-400">
                   Follow the mission card in the bottom-left corner.

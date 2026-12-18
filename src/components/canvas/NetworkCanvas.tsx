@@ -14,6 +14,7 @@ import {
   Crown,
   Link2,
   MousePointer2,
+  Play,
   PlusSquare,
   Server,
   Trash2,
@@ -49,6 +50,9 @@ function NetworkCanvasInner() {
   const activePresetId = useSimulationStore((s) => s.activePresetId);
   const playgroundMode = useSimulationStore((s) => s.playgroundMode);
   const activeExperimentId = useSimulationStore((s) => s.activeExperimentId);
+  const liveDemoMode = useSimulationStore((s) => s.liveDemoMode);
+  const raftDemoMode = useSimulationStore((s) => s.raftDemoMode);
+  const guidedMode = useSimulationStore((s) => s.guidedMode);
   const selection = useSimulationStore((s) => s.selection);
   const toolMode = useSimulationStore((s) => s.toolMode);
   const activeDeviceType = useSimulationStore((s) => s.activeDeviceType);
@@ -65,6 +69,8 @@ function NetworkCanvasInner() {
   const removeNode = useSimulationStore((s) => s.removeNode);
   const removeLink = useSimulationStore((s) => s.removeLink);
   const loadPreset = useSimulationStore((s) => s.loadPreset);
+  const setAlgorithm = useSimulationStore((s) => s.setAlgorithm);
+  const start = useSimulationStore((s) => s.start);
 
   const leaderNode = snapshot.nodes.find(
     (n) => n.id === snapshot.metrics.currentLeaderId
@@ -414,37 +420,57 @@ function NetworkCanvasInner() {
             )}
         </div>
 
-        {/* Leader Indicator */}
-        <div
-          className={`flex items-center gap-1.5 px-2.5 py-1 border text-[11px] font-semibold shrink-0 ${
-            leaderNode
-              ? 'bg-[#0b291e]/95 border-[#34f59a]/85 text-[#34f59a]'
-              : 'bg-[#0b0e17]/90 border-[#252c45] text-slate-400'
-          }`}
-        >
-          <Crown className="w-3.5 h-3.5 shrink-0" />
-          <span>
-            {leaderNode
-              ? leaderNode.raft
-                ? `LEADER: ${leaderNode.label} (Term ${leaderNode.raft.currentTerm})`
-                : `LEADER: ${leaderNode.label} (P${leaderNode.priority})`
-              : 'NO LEADER'}
-          </span>
+        {/* Right Canvas Status: Ready Prompt + Leader Indicator */}
+        <div className="flex flex-wrap items-center justify-end gap-2 shrink-0">
+          {snapshot.nodes.length > 0 &&
+            snapshot.runStatus === 'ready' &&
+            !liveDemoMode &&
+            !raftDemoMode &&
+            !guidedMode && (
+              <div className="flex items-center gap-2 px-2.5 py-1 bg-[#0b0e17]/95 border border-[#38bdf8]/70 text-[10px] text-slate-200 shadow-[2px_2px_0_#000]">
+                <span>Ready at T=0ms</span>
+                <button
+                  type="button"
+                  onClick={start}
+                  className="inline-flex items-center gap-1 px-1.5 py-0.5 bg-[#34f59a] text-[#05050a] font-bold uppercase cursor-pointer hover:brightness-110"
+                >
+                  <Play className="w-2.5 h-2.5 fill-current" />
+                  <span>Start</span>
+                </button>
+              </div>
+            )}
+
+          <div
+            className={`flex items-center gap-1.5 px-2.5 py-1 border text-[11px] font-semibold shrink-0 ${
+              leaderNode
+                ? 'bg-[#0b291e]/95 border-[#34f59a]/85 text-[#34f59a]'
+                : 'bg-[#0b0e17]/90 border-[#252c45] text-slate-400'
+            }`}
+          >
+            <Crown className="w-3.5 h-3.5 shrink-0" />
+            <span>
+              {leaderNode
+                ? leaderNode.raft
+                  ? `LEADER: ${leaderNode.label} (Term ${leaderNode.raft.currentTerm})`
+                  : `LEADER: ${leaderNode.label} (P${leaderNode.priority})`
+                : 'NO LEADER'}
+            </span>
+          </div>
         </div>
       </div>
 
       {/* Empty State when canvas has no devices */}
       {snapshot.nodes.length === 0 && (
         <div className="pointer-events-none absolute inset-0 flex items-center justify-center p-6">
-          <div className="pointer-events-auto max-w-sm text-center p-5 bg-[#0b0e17]/95 border-2 border-[#252c45] shadow-[4px_4px_0_#000] space-y-3">
+          <div className="pointer-events-auto max-w-md text-center p-5 bg-[#0b0e17]/95 border-2 border-[#252c45] shadow-[4px_4px_0_#000] space-y-3">
             <Server className="w-7 h-7 text-[#34f59a] mx-auto" />
             <div className="space-y-1">
               <p className="font-pixel text-xs text-slate-100">
                 Drag a device onto the canvas to begin.
               </p>
               <p className="text-[11px] text-slate-400 leading-relaxed">
-                Pick a server or client from the left palette, drop it here, and connect
-                devices to build your distributed system.
+                Pick a server or client from the left palette, or load a ready-made
+                5-server cluster to watch consensus immediately.
               </p>
             </div>
             <div className="flex flex-wrap items-center justify-center gap-2 pt-1">
@@ -457,6 +483,17 @@ function NetworkCanvasInner() {
               </PixelButton>
               <PixelButton variant="neutral" size="xs" onClick={() => loadPreset('mesh')}>
                 Load 5-Server Mesh
+              </PixelButton>
+              <PixelButton
+                variant="yellow"
+                size="xs"
+                onClick={() => {
+                  setAlgorithm('raft');
+                  loadPreset('mesh');
+                  start();
+                }}
+              >
+                Start 5-Server Raft
               </PixelButton>
             </div>
           </div>
