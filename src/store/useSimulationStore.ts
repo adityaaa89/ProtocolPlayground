@@ -221,14 +221,14 @@ function writeHashRoute(view: AppView, experimentId?: string | null): void {
     view === 'landing'
       ? '#/'
       : view === 'modes'
-      ? '#/modes'
-      : view === 'demos'
-      ? '#/demos'
-      : view === 'experiments'
-      ? '#/experiments'
-      : view === 'experiment_intro' && experimentId
-      ? `#/experiment/${experimentId}`
-      : '#/workspace';
+        ? '#/modes'
+        : view === 'demos'
+          ? '#/demos'
+          : view === 'experiments'
+            ? '#/experiments'
+            : view === 'experiment_intro' && experimentId
+              ? `#/experiment/${experimentId}`
+              : '#/workspace';
   lastWrittenHash = targetHash;
   if (window.location.hash !== targetHash) {
     window.location.hash = targetHash;
@@ -408,8 +408,8 @@ export const useSimulationStore = create<SimulationStore>((set, get) => {
   const initialRoute = parseHashRouteString(initialHash);
   const initialScenarioSlice =
     initialRoute.view === 'workspace' &&
-    initialRoute.hasScenarioQuery &&
-    initialRoute.scenario
+      initialRoute.hasScenarioQuery &&
+      initialRoute.scenario
       ? applyScenarioParamsToEngine(initialRoute.scenario)
       : null;
   const initialSnapshot = engine.getSnapshot();
@@ -730,8 +730,8 @@ export const useSimulationStore = create<SimulationStore>((set, get) => {
         hashIdx !== -1
           ? rawHashOrUrl.slice(hashIdx)
           : rawHashOrUrl.startsWith('/')
-          ? `#${rawHashOrUrl}`
-          : `#/${rawHashOrUrl.replace(/^\?/, 'workspace?')}`;
+            ? `#${rawHashOrUrl}`
+            : `#/${rawHashOrUrl.replace(/^\?/, 'workspace?')}`;
       const parsed = parseHashRouteString(normalizedHash);
       if (parsed.view !== 'workspace' || !parsed.scenario) {
         return {
@@ -1145,11 +1145,11 @@ export const useSimulationStore = create<SimulationStore>((set, get) => {
         guidedValidationError: nextError,
         networkConfig: networkChanged
           ? buildNetworkConfig(
-              nextSnap,
-              activePresetId,
-              defaultLatencyMs,
-              defaultDropRate
-            )
+            nextSnap,
+            activePresetId,
+            defaultLatencyMs,
+            defaultDropRate
+          )
           : prevState.networkConfig,
       });
     },
@@ -1193,8 +1193,8 @@ export const useSimulationStore = create<SimulationStore>((set, get) => {
           ? null
           : selection?.kind === 'link' &&
             !engine.getSnapshot().links.some((l) => l.id === selection.id)
-          ? null
-          : selection;
+            ? null
+            : selection;
       sync({ selection: nextSelection });
     },
 
