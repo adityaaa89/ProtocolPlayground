@@ -183,21 +183,21 @@ export type FaultTraceAction =
   }
   | { seq: number; simTimeMs: number; type: 'TRIGGER_ELECTION'; nodeId?: string }
   | {
-      seq: number;
-      simTimeMs: number;
-      type: 'SEND_MESSAGE';
-      originId: string;
-      destinationId: string;
-      kind: MessageKind;
-      payload?: Record<string, unknown>;
-    }
+    seq: number;
+    simTimeMs: number;
+    type: 'SEND_MESSAGE';
+    originId: string;
+    destinationId: string;
+    kind: MessageKind;
+    payload?: Record<string, unknown>;
+  }
   | {
-      seq: number;
-      simTimeMs: number;
-      type: 'SUBMIT_RAFT_COMMAND';
-      command: string;
-      targetNodeId?: string;
-    };
+    seq: number;
+    simTimeMs: number;
+    type: 'SUBMIT_RAFT_COMMAND';
+    command: string;
+    targetNodeId?: string;
+  };
 
 type DistributiveOmit<T, K extends PropertyKey> = T extends unknown
   ? Omit<T, K>
